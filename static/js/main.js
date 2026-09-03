@@ -15,6 +15,47 @@
     const successMessage = document.getElementById('successMessage');
 
     /* ==========================================
+       YANDEX METRIKA GOALS
+       ========================================== */
+    var METRIKA_ID = 112267706;
+
+    function reachGoal(goalId) {
+        if (typeof ym === 'function') {
+            ym(METRIKA_ID, 'reachGoal', goalId);
+        }
+    }
+
+    // Goal: view_pricing — pricing block first enters viewport (once)
+    var pricingSection = document.getElementById('pricing');
+    if (pricingSection && 'IntersectionObserver' in window) {
+        var pricingObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    reachGoal('view_pricing');
+                    pricingObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.3 });
+        pricingObserver.observe(pricingSection);
+    }
+
+    // Goal: click_telegram — any Telegram link clicked
+    document.querySelectorAll('a[href*="t.me"]').forEach(function(link) {
+        link.addEventListener('click', function() {
+            reachGoal('click_telegram');
+        });
+    });
+
+    // Goal: form_start — first interaction with the lead form (once)
+    var formGoalFired = false;
+    contactForm.addEventListener('focusin', function() {
+        if (!formGoalFired) {
+            formGoalFired = true;
+            reachGoal('form_start');
+        }
+    });
+
+    /* ==========================================
        BURGER MENU
        ========================================== */
     burger.addEventListener('click', function() {
@@ -283,6 +324,7 @@
             throw new Error('Ошибка сервера');
         })
         .then(function(data) {
+            reachGoal('lead_sent');
             contactForm.style.display = 'none';
             successMessage.removeAttribute('hidden');
         })
