@@ -13,6 +13,18 @@ TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
 TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID')
 
 
+def md_escape(value):
+    """Экранирует спецсимволы Markdown в данных клиента,
+    иначе _ * [ ` в заявке ломают sendMessage и заявка теряется"""
+    return (
+        str(value if value else '—')
+        .replace('_', '\\_')
+        .replace('*', '\\*')
+        .replace('[', '\\[')
+        .replace('`', '\\`')
+    )
+
+
 def send_to_telegram(data):
     """Отправляет заявку в Telegram-ботом в личные сообщения"""
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -20,11 +32,11 @@ def send_to_telegram(data):
 
     text = (
         "🔔 *Новая заявка с сайта*\n\n"
-        f"👤 *Имя:* {data.get('name', '—')}\n"
-        f"📞 *Телефон:* {data.get('phone', '—')}\n"
-        f"📧 *E-mail:* {data.get('email', '—')}\n"
-        f"🏢 *Ниша:* {data.get('niche', '—')}\n"
-        f"💬 *Комментарий:* {data.get('comment', '—')}\n"
+        f"👤 *Имя:* {md_escape(data.get('name'))}\n"
+        f"📞 *Телефон:* {md_escape(data.get('phone'))}\n"
+        f"📧 *E-mail:* {md_escape(data.get('email'))}\n"
+        f"🏢 *Ниша:* {md_escape(data.get('niche'))}\n"
+        f"💬 *Комментарий:* {md_escape(data.get('comment'))}\n"
         f"🕐 *Время:* {datetime.now().strftime('%d.%m.%Y %H:%M')}"
     )
 

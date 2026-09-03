@@ -294,4 +294,61 @@
         });
     });
 
+    /* ==========================================
+       CERTIFICATES LIGHTBOX
+       ========================================== */
+    var certImages = document.querySelectorAll('.cert-image');
+
+    function closeLightbox() {
+        var lightbox = document.querySelector('.lightbox');
+        if (lightbox) {
+            lightbox.remove();
+        }
+        document.body.classList.remove('scroll-lock');
+    }
+
+    certImages.forEach(function(img) {
+        img.addEventListener('click', function() {
+            var lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+
+            var fullImg = document.createElement('img');
+            fullImg.src = img.src;
+            fullImg.alt = img.alt;
+
+            var caption = document.createElement('div');
+            caption.className = 'lightbox__caption';
+            caption.textContent = img.alt;
+
+            var closeBtn = document.createElement('button');
+            closeBtn.className = 'lightbox__close';
+            closeBtn.type = 'button';
+            closeBtn.setAttribute('aria-label', 'Закрыть');
+            closeBtn.textContent = '×';
+
+            lightbox.appendChild(fullImg);
+            lightbox.appendChild(caption);
+            lightbox.appendChild(closeBtn);
+            document.body.appendChild(lightbox);
+            document.body.classList.add('scroll-lock');
+
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeLightbox();
+            });
+
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+        });
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeLightbox();
+        }
+    });
+
 })();

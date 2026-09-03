@@ -1,0 +1,12 @@
+services:
+  agent-landing:
+    build: .
+    container_name: agent-landing
+    restart: unless-stopped
+    mem_limit: 128m
+    env_file: .env
+    networks:
+      - ai_sale_default
+networks:
+  ai_sale_default:
+    external: true
